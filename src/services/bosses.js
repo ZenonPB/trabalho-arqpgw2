@@ -77,7 +77,7 @@ function clearInfoDialog(){
 }
 
 //Gera o card com informações dos chefes
-async function genCard() {
+async function genCard(page) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok){
         console.log('Couldn\'t load card template');
@@ -89,7 +89,7 @@ async function genCard() {
 
     const cardTemplate = docTemplate.querySelector('.card');
 
-    const response = await getBosses(currentPage);
+    const response = await getBosses(page);
 
     const bosses = response.data;
 
@@ -118,9 +118,19 @@ async function genCard() {
     }
 }
 
-//Função main para executar o que for necessário
+async function getMoreBosses(currentPage) {
+    const nextPage = currentPage + 1;
+    await genCard(nextPage);
+}
+
 async function bossesMain() {
-    await genCard();
+    await genCard(currentPage);
+
+    document.querySelector('.load_more_btn').addEventListener('click', () => {
+        getMoreBosses(currentPage)
+        currentPage+=1
+    });
+
     document.querySelector('.close_dialog').addEventListener('click', () => {
         closeBossModal();
         clearInfoDialog();
