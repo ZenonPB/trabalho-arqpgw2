@@ -33,16 +33,15 @@
     <main>
 
         <div class="search_container">
-            <input type="text" name="search" id="search" placeholder="Nome do boss, lugar, drop...">
+            <input type="text" name="search" id="search" placeholder="Boss name, location, drop...">
             <!-- TODO: Coloca icone de busca dps -->
             <!-- TODO: Coloca icone de filtrar dps -->
             <div id="dropdown-filtros" class="dropdown-filtros" hidden>
-                <p class="dropdown-titulo">Filtrar por categoria</p>
-                <label><input type="checkbox" class="filtro-check" value="" />1</label>
-                <label><input type="checkbox" class="filtro-check" value="" />2</label>
-                <label><input type="checkbox" class="filtro-check" value="" />3</label>
+                <p class="dropdown-titulo">Filter by category</p>
+                <label><input type="checkbox" class="filtro-check" value="less_than_5kHP" />Less than 5k HP</label>
+                <label><input type="checkbox" class="filtro-check" value="more_than_5kHP" />More than 5k HP</label>
+                <label><input type="checkbox" class="filtro-check" value="has_img" />Has image</label>
             </div>
-            <button>Buscar</button>
         </div>
 
         <div class="bosses_container">
