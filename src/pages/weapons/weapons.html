@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -22,7 +23,7 @@
         <div class="header__right-container">
             <nav class="header__nav" aria-label="Navegação principal">
                 <ul>
-                    <li><a href="../bosses/bosses.html" class="header__nav-item">Bosses</a></li>
+                    <li><a href="#" class="header__nav-item">Weapons</a></li>
                     <li><a href="../items/items.html" class="header__nav-item">Items</a></li>
                     <li><a href="../weapons/weapons.html" class="header__nav-item">Weapons</a></li>
                 </ul>
@@ -33,41 +34,56 @@
     <main>
 
         <div class="search_container">
-            <input type="text" name="search" id="search" placeholder="Nome da arma, tipo, drop...">
+            <input type="text" name="search" id="search" placeholder="Weapon name, location, drop...">
             <!-- TODO: Coloca icone de busca dps -->
             <!-- TODO: Coloca icone de filtrar dps -->
             <div id="dropdown-filtros" class="dropdown-filtros" hidden>
-                <p class="dropdown-titulo">Filtrar por categoria</p>
-                <label><input type="checkbox" class="filtro-check" value="" />1</label>
-                <label><input type="checkbox" class="filtro-check" value="" />2</label>
-                <label><input type="checkbox" class="filtro-check" value="" />3</label>
+                <p class="dropdown-titulo">Filter by category</p>
+                <label><input type="checkbox" class="filtro-check" value="less_than_5kHP" />Less than 5k HP</label>
+                <label><input type="checkbox" class="filtro-check" value="more_than_5kHP" />More than 5k HP</label>
+                <label><input type="checkbox" class="filtro-check" value="has_img" />Has image</label>
             </div>
-            <button>Buscar</button>
         </div>
 
-        <div class="card_weapon">
-            <header>
-                <h2>Nome da arma</h2>
-            </header>
+        <div class="weapons_container">
 
-            <main>
-                <figure>
-                    <img src="#" alt="Foto do Item">
-                </figure>
-
-                <button id="showInfo">
-                    Ver detalhes
-                </button>
-            </main>
         </div>
 
         <hr>
-
-        <!-- Botão para carregar mais armas -->
-
-        <button>Ver mais</button>
+        <!-- Botão para carregar mais weapons -->
+        <div>
+            <button class="load_more_btn">See more</button>
+        </div>
 
     </main>
+
+    <script type="module" src="../../services/weapons.js" defer></script>
+
+    <!-- Mostra todas as informações da weapon -->
+    <dialog class="dialog">
+        <button class="close_dialog">X</button>
+
+        <div class="details">
+            <p class="name_dialog"></p>
+            <figure class="figure_dialog">
+                <img src="" class="picture_dialog" alt="Picture of the weapon">
+            </figure>
+            <p>Description</p>
+            <p class="description_dialog"></p>
+            <p>Category</p>
+            <p class="category_dialog"></p>
+            <p>Weight</p>
+            <p class="weight_dialog"></p>
+            <p>Attack</p>
+            <ul class="attack_dialog"></ul>
+            <p>Defense</p>
+            <ul class="defense_dialog"></ul>
+            <p>Required attributes</p>
+            <ul class="attributes_dialog"></ul>
+            <p>Scales with</p>
+            <ul class="scale_dialog"></ul>
+        </div>
+    </dialog>
 
     <!-- Rodapé (Comum em todas as páginas) -->
     <footer class="mt-20 border-t border-gray-200">
@@ -95,9 +111,9 @@
                     <h2 id="footer-nav" class="text-lg font-bold mb-4">Navegação</h2>
 
                     <ul class="space-y-3">
-                        <li><a href="#" class="hover:underline">Bosses</a></li>
-                        <li><a href="../items/items.html" class="hover:underline">Items</a></li>
-                        <li><a href="../weapons/weapons.html" class="hover:underline">Weapons</a></li>
+                    <li><a href="#" class="header__nav-item">Weapons</a></li>
+                    <li><a href="...\items\items.html" class="header__nav-item">Items</a></li>
+                    <li><a href="..\weapons\weapons.html" class="header__nav-item">Weapons</a></li>
                     </ul>
                 </nav>
 
