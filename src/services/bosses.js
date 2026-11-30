@@ -47,10 +47,10 @@ function placeInfoDialog(boss){
         document.querySelector('.figure_dialog').appendChild(p);
     }
     
-    diagDivChildren[2].textContent = boss.description;
-    diagDivChildren[3].textContent = boss.location;
+    diagDivChildren[3].textContent = boss.description;
+    diagDivChildren[5].textContent = boss.location;
 
-    const ul = diagDivChildren[4];
+    const ul = diagDivChildren[7];
 
     for(let drop of boss.drops){    
         let li = document.createElement('li');
@@ -58,7 +58,7 @@ function placeInfoDialog(boss){
         ul.appendChild(li);
     }
 
-    diagDivChildren[5].textContent = boss.healthPoints;
+    diagDivChildren[9].textContent = boss.healthPoints;
 }
 
 function clearInfoDialog(){
