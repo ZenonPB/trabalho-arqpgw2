@@ -5,28 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acervo Elden Ring</title>
+
+    <!-- Fonte Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilização (global e bootstrap) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/css/global.css">
+
 </head>
 
 <body>
 
     <!-- Cabeçalho (Comum em todas as páginas) -->
-    <header class="header">
-        <div class="header__left-container">
-            <a href="#" class="logo-container">
-                <figure>
-                    <img src="/public/assets/imgs/logo.webp" alt="Logo Elden Ring" class="logo">
-                </figure>
+    <header class="header navbar navbar-expand-md sticky-top py-2">
+        <div class="container">
+            <a href="/index.html" class="logo-mark navbar-brand">
+                <img src="/public/assets/imgs/logo.webp" alt="Logo Elden Ring" class="logo">
             </a>
-        </div>
 
-        <div class="header__right-container">
-            <nav class="header__nav" aria-label="Navegação principal">
-                <ul>
-                    <li><a href="#" class="header__nav-item">Bosses</a></li>
-                    <li><a href="../items/items.html" class="header__nav-item">Items</a></li>
-                    <li><a href="../weapons/weapons.html" class="header__nav-item">Weapons</a></li>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+                aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav class="collapse navbar-collapse justify-content-end header__nav" id="nav"
+                aria-label="Navegação principal">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="/src/pages/weapons/weapons.html" class="nav-link header__nav-item">Armas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/src/pages/bosses/bosses.html" class="nav-link header__nav-item">Bosses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/src/pages/items/items.html" class="nav-link header__nav-item">Itens</a>
+                    </li>
                 </ul>
             </nav>
+
         </div>
     </header>
 
@@ -79,67 +100,96 @@
     </dialog>
 
     <!-- Rodapé (Comum em todas as páginas) -->
-    <footer class="mt-20 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+    <footer class="site-footer">
+        <div class="container footer-container">
 
-                <!-- Coluna 1 -->
-                <section class="py-8 md:py-0 md:pr-10" aria-labelledby="footer-sobre">
-                    <h2 id="footer-sobre" class="text-lg font-bold mb-4">
+            <div class="row g-5">
+
+                <!-- Sobre -->
+                <section class="col-md-4 footer-col" aria-labelledby="footer-sobre">
+                    <h2 id="footer-sobre" class="footer-title">
+                        <span class="footer-icon">✧</span>
                         Acervo Elden Ring
                     </h2>
 
-                    <p class="mb-3">
-                        Projeto desenvolvido por Fernando Santos Sinoara e
-                        Zenon Parelli Bergamo.
+                    <p class="footer-description">
+                        Um acervo dedicado ao universo de Elden Ring,
+                        reunindo informações sobre armas, chefes e itens
+                        encontrados nas Terras Intermédias.
                     </p>
 
-                    <p class="text-sm">
-                        Fanpage desenvolvida para fins de avaliação na disciplina de PGW2.
-                    </p>
+                    <span class="footer-subtitle">
+                        Projeto acadêmico — PGW2
+                    </span>
                 </section>
 
-                <!-- Coluna 2 -->
-                <nav class="py-8 md:py-0 md:px-10" aria-labelledby="footer-nav">
-                    <h2 id="footer-nav" class="text-lg font-bold mb-4">Navegação</h2>
+                <!-- Navegação -->
+                <nav class="col-md-4 footer-col" aria-labelledby="footer-nav">
+                    <h2 id="footer-nav" class="footer-title">
+                        Navegação
+                    </h2>
 
-                    <ul class="space-y-3">
-                    <li><a href="#" class="header__nav-item">Bosses</a></li>
-                    <li><a href="...\items\items.html" class="header__nav-item">Items</a></li>
-                    <li><a href="..\weapons\weapons.html" class="header__nav-item">Weapons</a></li>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="/src/pages/bosses/bosses.html">
+                                <span>✦</span> Bosses
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/src/pages/weapons/weapons.html">
+                                <span>✦</span> Armas
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/src/pages/items/items.html">
+                                <span>✦</span> Itens
+                            </a>
+                        </li>
                     </ul>
                 </nav>
 
-                <!-- Coluna 3 -->
-                <section class="py-8 md:py-0 md:pl-10" aria-labelledby="footer-contato">
-                    <h2 id="footer-contato" class="text-lg font-bold mb-4">Contato & Redes</h2>
+                <!-- Contato -->
+                <section class="col-md-4 footer-col" aria-labelledby="footer-contato">
+                    <h2 id="footer-contato" class="footer-title">
+                        Contato & Redes
+                    </h2>
 
-                    <address class="not-italic">
-                        <ul class="space-y-3">
-                            <li>
-                                <a href="https://br.linkedin.com/in/fernando-s-sinoara-8a0a0a427">LinkedIn Fernando
-                                    <i class="fa-brands fa-linkedin text-xl"></i>
-                                </a>
-                            </li>
+                    <p class="footer-description">
+                        Desenvolvido por:
+                    </p>
 
-                            <li>
-                                <a href="https://www.linkedin.com/in/zenonpb/">LinkedIn Zenon
-                                    <i class="fa-brands fa-linkedin text-xl"></i>
-                                </a>
-                            </li>
-                        </ul>
-                    </address>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://br.linkedin.com/in/fernando-s-sinoara-8a0a0a427" target="_blank"
+                                rel="noopener noreferrer">
+                                <span>↗</span> Fernando Sinoara
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/zenonpb/" target="_blank" rel="noopener noreferrer">
+                                <span>↗</span> Zenon Bergamo
+                            </a>
+                        </li>
+                    </ul>
                 </section>
 
             </div>
 
-            <!-- Barra inferior -->
-            <div class="mt-10 pt-6 border-t border-gray-200 text-center text-sm">
-                <p>&copy; 2026 Acervo Elden Ring. Todos os direitos reservados.</p>
+            <!-- Divisor -->
+            <div class="footer-divider">
+                <span></span>
             </div>
-        </div>
 
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>© 2026 Acervo Elden Ring</p>
+                <span>Que a graça guie seu caminho, Maculado.</span>
+            </div>
+
+        </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
