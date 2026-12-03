@@ -184,9 +184,12 @@ async function getTotalPages(){
     return Math.ceil(response.count / 20);
 }
 
-// async function bossesZtoA() {
-//     const response = await getBosses();
-// }
+async function bossesZtoA(page) {
+    const response = await getBosses(page);
+    const reverse = Object.values(response.data).reverse();
+
+    return reverse;
+}
 
 // async function bossesHasImg() {
     
