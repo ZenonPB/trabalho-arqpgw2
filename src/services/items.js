@@ -1,4 +1,3 @@
-
 import { getApi } from "./api/api.js";
 import { getApiByName } from "./api/api.js";
 
@@ -23,12 +22,12 @@ async function getItemByName(name) {
 }
 
 function openItemModal() {
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.showModal();
 }
 
 function closeItemModal() {
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.close();
 }
 
@@ -141,10 +140,8 @@ async function setSearchTextInput() {
 
         const items = await getItemByName(currentValue);
 
-        // Remove previously generated cards
         removeCards();
 
-        // Generate only the cards matching the search
         genCard(items);
     });
 }

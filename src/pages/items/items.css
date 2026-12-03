@@ -1,0 +1,582 @@
+/* #region Hero */
+
+.items-hero {
+    min-height: 42vh;
+    padding: 6rem 1rem 4rem;
+}
+
+.items-hero h1 {
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 600;
+}
+
+/* #endregion */
+
+/* #region Acervo */
+
+.items-section {
+    min-height: 500px;
+    padding: 2rem 0 5rem;
+}
+
+.items-section .section__header-container {
+    margin-bottom: 2rem;
+}
+
+.items-section .section__header-container h2 {
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: 1.6rem;
+}
+
+.items-section .search_container {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto 3.5rem;
+    border-radius: 2px;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.items-section .search_container:focus-within {
+    border-color: var(--er-gold);
+    box-shadow: 0 0 20px rgba(201, 168, 90, .08);
+}
+
+#search {
+    width: 100%;
+    min-height: 48px;
+    padding: .75rem 1rem;
+    color: var(--er-text);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    outline: none;
+    box-shadow: none;
+    transition: color .3s ease;
+}
+
+#search::placeholder {
+    color: var(--er-muted);
+    font-style: italic;
+    opacity: .85;
+}
+
+#search:focus {
+    color: var(--er-gold-bright);
+}
+
+.dropdown-filtros {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, var(--er-surface), var(--er-bg-2));
+    border: 1px solid var(--er-line);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .6);
+    color: var(--er-text);
+}
+
+.dropdown-filtros[hidden] {
+    display: none;
+}
+
+.dropdown-titulo {
+    margin-bottom: 1rem;
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: .8rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.dropdown-filtros label {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: .85rem 0;
+    color: var(--er-text);
+    font-family: "EB Garamond", serif;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.dropdown-filtros label:hover {
+    color: var(--er-gold-bright);
+}
+
+.filtro-check {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--er-gold);
+    cursor: pointer;
+}
+
+.items-section hr {
+    height: 1px;
+    margin: 3.5rem auto 2rem;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--er-line), transparent);
+    opacity: 1;
+}
+
+.load_more_btn {
+    min-width: 210px;
+    margin-top: .5rem;
+    padding: .6rem 1.4rem;
+    border: 1px solid var(--er-gold);
+    border-radius: 20px;
+    background: var(--er-gold);
+    color: var(--er-bg);
+    box-shadow: 0 0 20px rgba(201, 168, 90, .25);
+    font-family: "Cinzel", serif;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.load_more_btn:hover {
+    border-color: var(--er-gold-bright);
+    background: var(--er-gold-bright);
+}
+
+.load_more_btn:focus-visible {
+    outline: 2px solid var(--er-gold-bright);
+    outline-offset: 4px;
+}
+
+/* #endregion */
+
+/* #region Cards */
+
+.items_container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 28px;
+}
+
+.items_container .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: var(--er-text);
+    background: linear-gradient(180deg, var(--er-surface), var(--er-bg-2));
+    border: 1px solid var(--er-line);
+    border-radius: 2px;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.items_container .card::before,
+.items_container .card::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--er-gold);
+    pointer-events: none;
+}
+
+.items_container .card::before {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.items_container .card::after {
+    right: 0;
+    bottom: 0;
+    border-left: 0;
+    border-top: 0;
+}
+
+.items_container .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--er-gold-dim);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .6), 0 0 25px rgba(201, 168, 90, .12);
+}
+
+.items_container .figure {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(201, 168, 90, .15), transparent 60%),
+        repeating-linear-gradient(135deg, #15120d 0 12px, #18150f 12px 24px);
+}
+
+.items_container .picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    object-fit: contain;
+    filter: saturate(.9) contrast(1.05);
+    transition: transform .6s ease;
+}
+
+.items_container .card:hover .picture {
+    transform: scale(1.06);
+}
+
+.items_container .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.1rem 1.15rem 1.25rem;
+    background: transparent;
+}
+
+.items_container .name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75px;
+    margin: 0;
+    padding: .5rem;
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.items_container .card .see_more_btn {
+    display: block;
+    width: calc(100% - 2rem);
+    margin: auto 1rem 1rem;
+    padding: .6rem 1rem;
+    border: 1px solid var(--er-gold-dim);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.items_container .card .see_more_btn:hover {
+    border-color: var(--er-gold);
+    background: var(--er-gold);
+    color: var(--er-bg);
+}
+
+.items_container .card .see_more_btn:focus-visible {
+    outline: 2px solid var(--er-gold-bright);
+    outline-offset: 3px;
+}
+
+.items_container .no_image {
+    display: grid;
+    place-items: center;
+    min-height: 210px;
+    margin: 0;
+    padding: 1rem;
+    color: var(--er-muted);
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    text-align: center;
+}
+
+/* #endregion */
+
+/* #region Modal */
+
+dialog.modal-er {
+    width: min(650px, 90%);
+    max-height: 85vh;
+    margin: auto;
+    padding: 2rem;
+    overflow-y: auto;
+    color: var(--er-text);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 168, 90, .09), transparent 60%),
+        linear-gradient(180deg, var(--er-surface), var(--er-bg));
+    border: 1px solid var(--er-gold-dim);
+    border-radius: 2px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .7), 0 0 30px rgba(201, 168, 90, .08);
+}
+
+dialog.modal-er::backdrop {
+    background: rgba(0, 0, 0, .82);
+    backdrop-filter: blur(5px);
+}
+
+.close_dialog {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    color: var(--er-gold);
+    background: transparent;
+    border: 1px solid var(--er-line);
+    border-radius: 50%;
+    font-family: "Cinzel", serif;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.close_dialog:hover {
+    color: var(--er-bg);
+    background: var(--er-gold);
+    border-color: var(--er-gold);
+    transform: rotate(90deg);
+}
+
+.close_dialog:focus-visible {
+    outline: 2px solid var(--er-gold-bright);
+    outline-offset: 4px;
+}
+
+.details {
+    text-align: center;
+}
+
+.name_dialog {
+    margin: 1.5rem 0;
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.figure_dialog {
+    overflow: hidden;
+    margin: 0 0 2rem;
+}
+
+.picture_dialog {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    background: var(--er-bg-2);
+    border: 1px solid var(--er-line);
+}
+
+/* Rótulos das informações */
+
+.details > p:not(.name_dialog):not(.description_dialog):not(.type_dialog):not(.effect_dialog) {
+    margin: 1.5rem 0 .5rem;
+    color: var(--er-gold);
+    font-family: "Cinzel", serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+/* Descrição, tipo e efeito */
+
+.description_dialog,
+.type_dialog,
+.effect_dialog {
+    margin: 0;
+    color: var(--er-text);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.description_dialog {
+    padding: 0 0 1rem;
+    color: var(--er-muted);
+    font-style: italic;
+}
+
+/* Imagem ausente */
+
+.no_image {
+    padding: 1rem;
+    color: var(--er-muted);
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+}
+
+/* Scrollbar */
+
+dialog.modal-er::-webkit-scrollbar {
+    width: 7px;
+}
+
+dialog.modal-er::-webkit-scrollbar-track {
+    background: var(--er-bg);
+}
+
+dialog.modal-er::-webkit-scrollbar-thumb {
+    background: var(--er-gold-dim);
+    border-radius: 10px;
+}
+
+/* #endregion */
+
+/* #region Responsividade */
+
+@media (max-width: 991.98px) {
+    .items_container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .items-hero {
+        padding: 4rem 1rem 3rem;
+    }
+
+    .items-section {
+        padding: 1rem 0 4rem;
+    }
+
+    .items_container {
+        gap: 20px;
+    }
+
+    .items_container .picture {
+        min-height: 190px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .items_container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .items_container .figure {
+        aspect-ratio: 16 / 10;
+    }
+
+    .items_container .picture {
+        min-height: 0;
+    }
+
+    .items-section .section__header-container h2 {
+        font-size: 1.3rem;
+    }
+
+    .items-section .search_container {
+        margin-bottom: 2.5rem;
+    }
+
+    dialog.modal-er {
+        width: 92%;
+        max-height: 88vh;
+        padding: 1.25rem;
+    }
+
+    .name_dialog {
+        font-size: 1.3rem;
+    }
+
+    .load_more_btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* #endregion */
+
+/* #region Ajustes de identidade visual */
+
+/* Cabeçalho da seção */
+.items-section .section__header-container {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--er-line);
+}
+
+.items-section .section__header-container h2 {
+    margin: 0;
+    color: var(--er-gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+
+/* Campo de busca */
+.items-section .search_container {
+    border: 1px solid var(--er-line);
+    background: var(--er-bg-2);
+}
+
+#search {
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+#search:focus {
+    border-color: var(--er-gold-dim);
+}
+
+/* Centralização do botão */
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cards */
+.items_container .card {
+    min-width: 0;
+}
+
+.items_container .figure {
+    border-bottom: 1px solid var(--er-line);
+}
+
+.items_container .name {
+    flex: 1;
+}
+
+/* Modal */
+dialog.modal-er {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+
+dialog.modal-er .details {
+    max-width: 100%;
+}
+
+dialog.modal-er .figure_dialog {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+    background:
+        radial-gradient(circle, rgba(201, 168, 90, .10), transparent 70%),
+        var(--er-bg-2);
+    border: 1px solid var(--er-line);
+}
+
+dialog.modal-er .picture_dialog {
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+}
+
+/* #endregion */
