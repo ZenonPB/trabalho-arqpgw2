@@ -54,40 +54,50 @@
     <main>
 
         <div class="search_container">
-            <input type="text" name="search" id="search" placeholder="Nome do boss, lugar, drop...">
+            <input type="text" name="search" id="search" placeholder="Boss name, location, drop...">
             <!-- TODO: Coloca icone de busca dps -->
             <!-- TODO: Coloca icone de filtrar dps -->
             <div id="dropdown-filtros" class="dropdown-filtros" hidden>
-                <p class="dropdown-titulo">Filtrar por categoria</p>
-                <label><input type="checkbox" class="filtro-check" value="" />1</label>
-                <label><input type="checkbox" class="filtro-check" value="" />2</label>
-                <label><input type="checkbox" class="filtro-check" value="" />3</label>
+                <p class="dropdown-titulo">Filters</p>
+                <label><input type="checkbox" class="filtro-check" value="A_Z" />A - Z</label>
+                <label><input type="checkbox" class="filtro-check" value="Z_A" />Z - A</label>
+                <label><input type="checkbox" class="filtro-check" value="has_img" />Has image</label>
             </div>
-            <button>Buscar</button>
         </div>
 
-        <div class="card_boss">
-            <header>
-                <h2>Nome do Boss</h2>
-            </header>
+        <div class="bosses_container">
 
-            <main>
-                <figure>
-                    <img src="#" alt="Foto do boss">
-                </figure>
-
-                <button>
-                    Ver detalhes
-                </button>
-            </main>
         </div>
 
         <hr>
         <!-- Botão para carregar mais bosses -->
-
-        <button>Ver mais</button>
+        <div>
+            <button class="load_more_btn">See more</button>
+        </div>
 
     </main>
+
+    <script type="module" src="../../services/bosses.js" defer></script>
+
+    <!-- Mostra todas as do card -->
+    <dialog class="dialog">
+        <button class="close_dialog">X</button>
+
+        <div class="details">
+            <p class="name_dialog"></p>
+            <figure class="figure_dialog">
+                <img src="" class="picture_dialog" alt="Picture of the boss">
+            </figure>
+            <p>Description</p>
+            <p class="description_dialog"></p>
+            <p>Location</p>
+            <p class="location_dialog"></p>
+            <p>Drops</p>
+            <ul class="drops_dialog"></ul>
+            <p>HP</p>
+            <p class="hp_dialog"></p>
+        </div>
+    </dialog>
 
     <!-- Rodapé (Comum em todas as páginas) -->
     <footer class="site-footer">
