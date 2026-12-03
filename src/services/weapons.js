@@ -146,48 +146,8 @@ function clearInfoDialog(){
 }
 
 //Gera o card com informações dos weapons
-async function genCard(page) {
-    const fetchTemplate = await fetch('../../components/cardTemplate.html')
-    if (!fetchTemplate.ok){
-        console.log('Couldn\'t load card template');
-    }
-    const html = await fetchTemplate.text();
 
-    const parser = new DOMParser();
-    const docTemplate = parser.parseFromString(html, 'text/html');
-
-    const cardTemplate = docTemplate.querySelector('.card');
-
-    const response = await getWeapons(page);
-
-    const weapons = response.data;
-
-    for(let weapon of weapons){
-        const card = cardTemplate.cloneNode(true);
-
-        card.id = counter;
-        counter++;
-        
-        card.querySelector('.name').textContent = weapon.name;
-        if (weapon.image != null){
-            card.querySelector('.picture').src = weapon.image;
-        }else{
-            card.querySelector('.picture').remove();
-            const p = document.createElement('p');
-            p.textContent = 'No image avaliable :(';
-            card.querySelector('.figure').appendChild(p);
-        }
-        
-        card.querySelector('.see_more_btn').addEventListener('click',() =>{
-            openWeaponModal();
-            placeInfoDialog(weapon);
-        });
-
-        document.querySelector('.weapons_container').appendChild(card);
-    }
-}
-
-async function genCardByName(weapons) {
+async function genCard(weapons) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok){
         console.log('Couldn\'t load card template');
@@ -233,7 +193,8 @@ async function genCardByName(weapons) {
 
 async function getMoreWeapons(currentPage) {
     const nextPage = currentPage + 1;
-    await genCard(nextPage);
+    const weapons = await getWeapons(nextPage);
+    genCard(nextPage);
 }
 
 function removeCards(){
@@ -250,7 +211,8 @@ async function setSearchTextInput() {
 
         if (currentValue === '') {
             removeCards();
-            genCard();
+            const weapons = await getWeapons(0);
+            genCard(weapons);
             return;
         }
 
@@ -260,12 +222,12 @@ async function setSearchTextInput() {
         removeCards();
 
         // Generate only the cards matching the search
-        genCardByName(weapons);
+        genCard(weapons);
     });
 }
 
 async function weaponsMain() {
-    await genCard(currentPage);
+    genCard(currentPage);
 
     document.querySelector('.load_more_btn').addEventListener('click', () => {
         getMoreWeapons(currentPage)

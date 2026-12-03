@@ -69,48 +69,8 @@ function clearInfoDialog() {
 }
 
 // Gera o card com informações dos items
-async function genCard(page) {
-    const fetchTemplate = await fetch('../../components/cardTemplate.html')
-    if (!fetchTemplate.ok) {
-        console.log('Couldn\'t load card template');
-    }
-    const html = await fetchTemplate.text();
 
-    const parser = new DOMParser();
-    const docTemplate = parser.parseFromString(html, 'text/html');
-
-    const cardTemplate = docTemplate.querySelector('.card');
-
-    const response = await getItems(page);
-
-    const items = response.data;
-
-    for (let item of items) {
-        const card = cardTemplate.cloneNode(true);
-
-        card.id = counter;
-        counter++;
-
-        card.querySelector('.name').textContent = item.name;
-        if (item.image != null) {
-            card.querySelector('.picture').src = item.image;
-        } else {
-            card.querySelector('.picture').remove();
-            const p = document.createElement('p');
-            p.textContent = 'No image avaliable :(';
-            card.querySelector('.figure').appendChild(p);
-        }
-
-        card.querySelector('.see_more_btn').addEventListener('click', () => {
-            openItemModal();
-            placeInfoDialog(item);
-        });
-
-        document.querySelector('.items_container').appendChild(card);
-    }
-}
-
-async function genCardByName(items) {
+async function genCard(items) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok) {
         console.log('Couldn\'t load card template');
@@ -156,7 +116,8 @@ async function genCardByName(items) {
 
 async function getMoreItems(currentPage) {
     const nextPage = currentPage + 1;
-    await genCard(nextPage);
+    const items = await getItems(nextPage);
+    genCard(items);
 }
 
 function removeCards() {
@@ -173,7 +134,8 @@ async function setSearchTextInput() {
 
         if (currentValue === '') {
             removeCards();
-            genCard();
+            const items = await getItems(0);
+            genCard(items);
             return;
         }
 
@@ -183,12 +145,12 @@ async function setSearchTextInput() {
         removeCards();
 
         // Generate only the cards matching the search
-        genCardByName(items);
+        genCard(items);
     });
 }
 
 async function itemsMain() {
-    await genCard(currentPage);
+    genCard(currentPage);
 
     document.querySelector('.load_more_btn').addEventListener('click', () => {
         getMoreItems(currentPage)

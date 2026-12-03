@@ -84,48 +84,8 @@ function clearInfoDialog(){
 }
 
 //Gera o card com informações dos chefes
-async function genCard(page) {
-    const fetchTemplate = await fetch('../../components/cardTemplate.html')
-    if (!fetchTemplate.ok){
-        console.log('Couldn\'t load card template');
-    }
-    const html = await fetchTemplate.text();
 
-    const parser = new DOMParser();
-    const docTemplate = parser.parseFromString(html, 'text/html');
-
-    const cardTemplate = docTemplate.querySelector('.card');
-
-    const response = await getBosses(page);
-
-    const bosses = response.data;
-
-    for(let boss of bosses){
-        const card = cardTemplate.cloneNode(true);
-
-        card.id = counter;
-        counter++;
-        
-        card.querySelector('.name').textContent = boss.name;
-        if (boss.image != null){
-            card.querySelector('.picture').src = boss.image;
-        }else{
-            card.querySelector('.picture').remove();
-            const p = document.createElement('p');
-            p.textContent = 'No image avaliable :(';
-            card.querySelector('.figure').appendChild(p);
-        }
-        
-        card.querySelector('.see_more_btn').addEventListener('click',() =>{
-            openBossModal();
-            placeInfoDialog(boss);
-        });
-
-        document.querySelector('.bosses_container').appendChild(card);
-    }
-}
-
-async function genCardByName(bosses) {
+async function genCard(bosses) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok){
         console.log('Couldn\'t load card template');
@@ -171,7 +131,8 @@ async function genCardByName(bosses) {
 
 async function getMoreBosses(currentPage) {
     const nextPage = currentPage + 1;
-    await genCard(nextPage);
+    const bosses = await getBosses(nextPage);
+    genCard(bosses);
 }
 
 function removeCards(){
@@ -188,7 +149,8 @@ async function setSearchTextInput() {
 
         if (currentValue === '') {
             removeCards();
-            genCard();
+            const bosses = await getBosses(0);
+            genCard(bosses);
             return;
         }
 
@@ -198,12 +160,13 @@ async function setSearchTextInput() {
         removeCards();
 
         // Generate only the cards matching the search
-        genCardByName(bosses);
+        genCard(bosses);
     });
 }
 
 async function bossesMain() {
-    await genCard(currentPage);
+    const bosses = await getBosses(0);
+    genCard(bosses);
 
     document.querySelector('.load_more_btn').addEventListener('click', () => {
         getMoreBosses(currentPage)
