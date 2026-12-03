@@ -130,8 +130,7 @@ async function genCard(bosses) {
 }
 
 async function getMoreBosses(currentPage) {
-    const nextPage = currentPage + 1;
-    const bosses = await getBosses(nextPage);
+    const bosses = await getBosses(currentPage);
     genCard(bosses);
 }
 
@@ -164,13 +163,52 @@ async function setSearchTextInput() {
     });
 }
 
+async function getTotalPages(){
+    const cacheKey = 'eldenringapi_bosses_page_0';
+
+    const cachedData = localStorage.getItem(cacheKey);
+
+    if (cachedData){
+        const parsedCache = JSON.parse(cachedData);
+
+        if(parsedCache != null && Date.now() < parsedCache.expiration){
+            const totalPages = Math.ceil( await parsedCache.data.total / 20);
+            return totalPages;
+        }else if(parsedCache == null){
+            localStorage.removeItem(cacheKey);
+        }
+    }
+    
+    const response = await getBosses(0);
+
+    return Math.ceil(response.count / 20);
+}
+
+// async function bossesZtoA() {
+//     const response = await getBosses();
+// }
+
+// async function bossesHasImg() {
+    
+// }
+
 async function bossesMain() {
     const bosses = await getBosses(0);
     genCard(bosses);
 
-    document.querySelector('.load_more_btn').addEventListener('click', () => {
-        getMoreBosses(currentPage)
-        currentPage+=1
+    document.querySelector('.load_more_btn').addEventListener('click', async () => {
+        const totalPages = await getTotalPages()
+        currentPage+=1;
+        if(currentPage < totalPages){
+            getMoreBosses(currentPage);
+        }else{
+            document.querySelector('.load_more_btn').remove();
+
+            const p = document.createElement('p');
+            p.textContent = "You've reached the end!"
+
+            document.querySelector('.load_btn_container').appendChild(p);
+        }
     });
 
     document.querySelector('.close_dialog').addEventListener('click', () => {

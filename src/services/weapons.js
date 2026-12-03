@@ -224,13 +224,44 @@ async function setSearchTextInput() {
     });
 }
 
+async function getTotalPages(){
+    const cacheKey = 'eldenringapi_weapons_page_0';
+
+    const cachedData = localStorage.getItem(cacheKey);
+
+    if (cachedData){
+        const parsedCache = JSON.parse(cachedData);
+
+        if(parsedCache != null && Date.now() < parsedCache.expiration){
+            const totalPages = Math.ceil( await parsedCache.data.total / 20);
+            return totalPages;
+        }else if(parsedCache == null){
+            localStorage.removeItem(cacheKey);
+        }
+    }
+    
+    const response = await getWeapon(0);
+
+    return Math.ceil(response.count / 20);
+}
+
 async function weaponsMain() {
     const weapons = await getWeapons()
     genCard(weapons);
 
-    document.querySelector('.load_more_btn').addEventListener('click', () => {
-        currentPage+=1
-        getMoreWeapons(currentPage)
+    document.querySelector('.load_more_btn').addEventListener('click', async () => {
+        const totalPages = await getTotalPages();
+        currentPage+=1;
+        if(currentPage < totalPages){
+            getMoreWeapons(currentPage);
+        }else{
+            document.querySelector('.load_more_btn').remove();
+
+            const p = document.createElement('p');
+            p.textContent = "You've reached the end!"
+
+            document.querySelector('.load_btn_container').appendChild(p);
+        }
     });
 
     document.querySelector('.close_dialog').addEventListener('click', () => {
