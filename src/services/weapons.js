@@ -22,12 +22,12 @@ async function getWeaponByName(name) {
 }
 
 function openWeaponModal(){
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.showModal();
 }
 
 function closeWeaponModal() {
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.close();
 }
 
@@ -36,7 +36,7 @@ function placeInfoDialog(weapon){
 
     diagDivChildren[0].textContent = weapon.name;
 
-    if (weapon.image != null && document.querySelector('.picture_dialog').src != ''){
+    if (weapon.image != null && weapon.image !== ''){
         document.querySelector('.picture_dialog').style.display = "block";
         document.querySelector('.picture_dialog').src = weapon.image;
     } else{

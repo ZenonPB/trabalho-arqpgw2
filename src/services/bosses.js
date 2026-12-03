@@ -22,12 +22,12 @@ async function getBossByName(name) {
 }
 
 function openBossModal(){
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.showModal();
 }
 
 function closeBossModal() {
-    const modal = document.querySelector('.dialog');
+    const modal = document.querySelector('.modal-er');
     modal.close();
 }
 
@@ -155,10 +155,8 @@ async function setSearchTextInput() {
 
         const bosses = await getBossByName(currentValue);
 
-        // Remove previously generated cards
         removeCards();
 
-        // Generate only the cards matching the search
         genCard(bosses);
     });
 }
