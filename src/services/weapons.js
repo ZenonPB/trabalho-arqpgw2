@@ -146,7 +146,6 @@ function clearInfoDialog(){
 }
 
 //Gera o card com informações dos weapons
-
 async function genCard(weapons) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok){
@@ -192,9 +191,8 @@ async function genCard(weapons) {
 }
 
 async function getMoreWeapons(currentPage) {
-    const nextPage = currentPage + 1;
-    const weapons = await getWeapons(nextPage);
-    genCard(nextPage);
+    const weapons = await getWeapons(currentPage);
+    genCard(weapons);
 }
 
 function removeCards(){
@@ -227,11 +225,12 @@ async function setSearchTextInput() {
 }
 
 async function weaponsMain() {
-    genCard(currentPage);
+    const weapons = await getWeapons()
+    genCard(weapons);
 
     document.querySelector('.load_more_btn').addEventListener('click', () => {
-        getMoreWeapons(currentPage)
         currentPage+=1
+        getMoreWeapons(currentPage)
     });
 
     document.querySelector('.close_dialog').addEventListener('click', () => {
