@@ -1,7 +1,3 @@
-/* Estilos específicos da página de weapons.
-   O restante (hero, busca, cards, modal) está em src/css/global.css. */
-
-/* As imagens de weapons são ícones: mostrar inteiras em vez de cortar */
 .cards-grid .picture {
     padding: 1rem;
     object-fit: contain;

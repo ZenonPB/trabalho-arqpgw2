@@ -5,7 +5,7 @@ const CACHE_DURATION = 3600000;
 //Faz o fetch na API
 export async function getApi(endpoint,page,limit = null){
     //Padrão do nome dos caches
-    const cacheKey = `eldenringapi_${endpoint}_page_${page}`;
+    const cacheKey = limit == null ? `eldenringapi_${endpoint}_page_${page}` : `eldenringapi_${endpoint}_page_${page}_limit_${limit}`;
 
     //Tenta buscar as informações no cache
     const cachedData = localStorage.getItem(cacheKey);
