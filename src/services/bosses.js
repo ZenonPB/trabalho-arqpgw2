@@ -71,16 +71,16 @@ function clearInfoDialog(){
         p.remove();
     }
 
-    diagDivChildren[2].textContent = '';
     diagDivChildren[3].textContent = '';
+    diagDivChildren[5].textContent = '';
 
-    const ul = diagDivChildren[4];
+    const ul = diagDivChildren[7];
 
     while(ul.firstChild){
         ul.removeChild(ul.firstChild);
     }
 
-    diagDivChildren[5].textContent = '';
+    diagDivChildren[9].textContent = '';
 }
 
 //Gera o card com informações dos chefes
@@ -182,9 +182,8 @@ async function getTotalPages(){
     return Math.ceil(response.count / 20);
 }
 
-async function bossesZtoA(page) {
-    const response = await getBosses(page);
-    const reverse = Object.values(response.data).reverse();
+async function bossesZtoA(bosses) {
+    const reverse = Object.values(bosses.data).reverse();
 
     return reverse;
 }
@@ -215,6 +214,18 @@ async function bossesMain() {
     document.querySelector('.close_dialog').addEventListener('click', () => {
         closeBossModal();
         clearInfoDialog();
+    });
+
+    document.querySelector('#A_Z').addEventListener('change', async () => {
+        const bosses = await getBosses(0);
+        genCard(bosses);
+    });
+
+    document.querySelector('#Z_A').addEventListener('change', async () => {
+        const lastPage = await getTotalPages() - 1;
+        const response = await getBosses(lastPage - currentPage);
+        const bosses = await bossesZtoA(response);
+        genCard(bosses);
     });
 
     setSearchTextInput();

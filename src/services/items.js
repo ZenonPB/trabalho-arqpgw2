@@ -62,9 +62,9 @@ function clearInfoDialog() {
         p.remove();
     }
 
-    diagDivChildren[2].textContent = '';
     diagDivChildren[3].textContent = '';
-    diagDivChildren[4].textContent = '';
+    diagDivChildren[5].textContent = '';
+    diagDivChildren[7].textContent = '';
 }
 
 // Gera o card com informações dos items
