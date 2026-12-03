@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acervo Elden Ring</title>
+    <title>Itens — Acervo Elden Ring</title>
 
     <!-- Fonte Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
                         <a href="/src/pages/bosses/bosses.html" class="nav-link header__nav-item">Bosses</a>
                     </li>
                     <li class="nav-item">
-                        <a href="/src/pages/items/items.html" class="nav-link header__nav-item">Itens</a>
+                        <a href="/src/pages/items/items.html" class="nav-link header__nav-item active" aria-current="page">Itens</a>
                     </li>
                 </ul>
             </nav>
@@ -52,56 +52,80 @@
         </div>
     </header>
 
+
     <main id="conteudo" tabindex="1">
 
-        <section class="hero items-hero">
+        <!-- Apresentação da página -->
+        <section class="hero hero--page" aria-labelledby="titulo-items">
+
             <hgroup>
                 <p class="text-uppercase font-cinzel small mb-2" style="letter-spacing: .5em; color: var(--er-muted);">
                     Caelid
                 </p>
-                <h1 class="fade-up">Os Itens</h1>
+
+                <h1 class="fade-up" id="titulo-items">
+                    Os Itens
+                </h1>
             </hgroup>
 
             <div class="er-divider" aria-hidden="true">
                 <span></span>
             </div>
+
         </section>
 
-        <section class="container items-section">
+        <!-- Acervo -->
+        <section class="container listing-section">
+
             <header class="section__header-container">
                 <h2>Acervo de itens</h2>
             </header>
 
+            <!-- Busca -->
             <div class="search_container">
-                <input type="text" name="search" id="search" placeholder="Item name, location, drop...">
+
+                <input type="text" name="search" id="search" class="form-control"
+                    placeholder="Buscar por nome (ex: Flask)">
+
                 <div id="dropdown-filtros" class="dropdown-filtros" hidden>
-                    <p class="dropdown-titulo">Filters</p>
-                    <label><input type="checkbox" class="filtro-check" value="A_Z" />A - Z</label>
-                    <label><input type="checkbox" class="filtro-check" value="Z_A" />Z - A</label>
-                    <label><input type="checkbox" class="filtro-check" value="has_img" />Has image</label>
+                    <p class="dropdown-titulo">Filtros</p>
+
+                    <label>
+                        <input type="checkbox" class="filtro-check" value="A_Z">
+                        A - Z
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="filtro-check" value="Z_A">
+                        Z - A
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="filtro-check" value="has_img">
+                        Com imagem
+                    </label>
                 </div>
-            </div>
-    
-            <div class="items_container">
-    
+
             </div>
 
-            <hr>
-            <!-- Botão para carregar mais items -->
-            <div>
-                <button class="load_more_btn">See more</button>
-            </div>
+            <!-- Cards gerados pelo JavaScript -->
+            <div class="items_container cards-grid"></div>
 
+            <hr class="er-divider-line">
+
+            <!-- Paginação -->
+            <div class="text-center">
+                <button class="load_more_btn btn btn-er-solid">
+                    Ver mais itens
+                </button>
+            </div>
 
         </section>
 
-        
-
-       
-
     </main>
 
-    <!-- Mostra todas as informações do card -->
+
+    <!-- Detalhes do card (modal) -->
     <dialog class="modal-er">
         <button class="close_dialog">X</button>
 
@@ -210,7 +234,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="/src/services/items.js"></script>
+    <script type="module" src="../../services/items.js"></script>
 </body>
 
 </html>
