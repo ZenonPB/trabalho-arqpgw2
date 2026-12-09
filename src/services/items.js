@@ -152,8 +152,16 @@ async function setSearchTextInput() {
         if (currentValue === '') {
             removeCards();
 
-            const items = await getItems(0);
-            await genCard(items);
+            if (document.querySelector('#A_Z').checked) {
+                const items = await getItems(0);
+                await genCard(items);
+            } else {
+                const lastPage = await getTotalPages() - 1;
+                const response = await getItems(lastPage);
+                const items = await itemsZtoA(response);
+
+                await genCard(items);
+            }
 
             return;
         }

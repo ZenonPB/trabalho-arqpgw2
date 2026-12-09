@@ -162,8 +162,18 @@ async function setSearchTextInput() {
 
         if (currentValue === '') {
             removeCards();
-            const bosses = await getBosses(0);
-            genCard(bosses);
+
+            if (document.querySelector('#A_Z').checked) {
+                const bosses = await getBosses(0);
+                await genCard(bosses);
+            } else {
+                const lastPage = await getTotalPages() - 1;
+                const response = await getbosses(lastPage);
+                const bosses = await bossesZtoA(response);
+
+                await genCard(bosses);
+            }
+
             return;
         }
 

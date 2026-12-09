@@ -1,27 +1,30 @@
+
 import { getApi } from "./api/api.js";
 import { getApiByName } from "./api/api.js";
 
 let currentPage = 0;
 let counter = 0;
+let cardTemplateCache = null;
 
-//Dá um fetch em todos os weapons
-async function getWeapons(page = '0',limit = null){
+// Dá um fetch em todos os weapons
+async function getWeapons(page = '0', limit = null) {
     let response;
-    if(limit == null){
-        response = await getApi('weapons',page);
-    } else{
-        response = await getApi('weapons',page,limit);
+
+    if (limit == null) {
+        response = await getApi('weapons', page);
+    } else {
+        response = await getApi('weapons', page, limit);
     }
+
     return response;
 }
 
 async function getWeaponByName(name) {
-    const response = await getApiByName('weapons',encodeURI(name));
-    
+    const response = await getApiByName('weapons', encodeURI(name));
     return response;
 }
 
-function openWeaponModal(){
+function openWeaponModal() {
     const modal = document.querySelector('.modal-er');
     modal.showModal();
 }
@@ -31,22 +34,24 @@ function closeWeaponModal() {
     modal.close();
 }
 
-function placeInfoDialog(weapon){
+function placeInfoDialog(weapon) {
     const diagDivChildren = document.querySelector('.details').children;
 
     diagDivChildren[0].textContent = weapon.name;
 
-    if (weapon.image != null && weapon.image !== ''){
+    if (weapon.image != null && weapon.image !== '') {
         document.querySelector('.picture_dialog').style.display = "block";
         document.querySelector('.picture_dialog').src = weapon.image;
-    } else{
+    } else {
         document.querySelector('.picture_dialog').style.display = "none";
+
         const p = document.createElement('p');
         p.textContent = 'No image avaliable :(';
         p.className = 'no_image';
+
         document.querySelector('.figure_dialog').appendChild(p);
     }
-    
+
     diagDivChildren[3].textContent = weapon.description;
     diagDivChildren[5].textContent = weapon.category;
     diagDivChildren[7].textContent = weapon.weight;
@@ -54,12 +59,14 @@ function placeInfoDialog(weapon){
     const weaponAtk = weapon.attack;
     const ulAtk = diagDivChildren[9];
 
-    for(let i = 0; i < weaponAtk.length; i++){
-        let liName = document.createElement('li');
-        let liAmount = document.createElement('li');
-        if(weaponAtk[i].amount > 0){
+    for (let i = 0; i < weaponAtk.length; i++) {
+        if (weaponAtk[i].amount > 0) {
+            let liName = document.createElement('li');
+            let liAmount = document.createElement('li');
+
             liName.textContent = `Attack type: ${weaponAtk[i].name}`;
             ulAtk.appendChild(liName);
+
             liAmount.textContent = `Amount: ${weaponAtk[i].amount}`;
             ulAtk.appendChild(liAmount);
         }
@@ -68,12 +75,14 @@ function placeInfoDialog(weapon){
     const weaponDef = weapon.defence;
     const ulDef = diagDivChildren[11];
 
-    for(let i = 0; i < weaponDef.length; i++){
-        let liName = document.createElement('li');
-        let liAmount = document.createElement('li');
-        if(weaponDef[i].amount > 0){
+    for (let i = 0; i < weaponDef.length; i++) {
+        if (weaponDef[i].amount > 0) {
+            let liName = document.createElement('li');
+            let liAmount = document.createElement('li');
+
             liName.textContent = `Attack type: ${weaponDef[i].name}`;
             ulDef.appendChild(liName);
+
             liAmount.textContent = `Amount: ${weaponDef[i].amount}`;
             ulDef.appendChild(liAmount);
         }
@@ -82,12 +91,14 @@ function placeInfoDialog(weapon){
     const weaponAttrib = weapon.requiredAttributes;
     const ulAttrib = diagDivChildren[13];
 
-    for(let i = 0; i < weaponAttrib.length; i++){
-        let liName = document.createElement('li');
-        let liAmount = document.createElement('li');
-        if(weaponAttrib[i].amount > 0){
+    for (let i = 0; i < weaponAttrib.length; i++) {
+        if (weaponAttrib[i].amount > 0) {
+            let liName = document.createElement('li');
+            let liAmount = document.createElement('li');
+
             liName.textContent = `Attack type: ${weaponAttrib[i].name}`;
             ulAttrib.appendChild(liName);
+
             liAmount.textContent = `Amount: ${weaponAttrib[i].amount}`;
             ulAttrib.appendChild(liAmount);
         }
@@ -96,22 +107,24 @@ function placeInfoDialog(weapon){
     const weaponScale = weapon.scalesWith;
     const ulScale = diagDivChildren[15];
 
-    for(let i = 0; i < weaponScale.length; i++){
+    for (let i = 0; i < weaponScale.length; i++) {
         let liName = document.createElement('li');
         let liAmount = document.createElement('li');
+
         liName.textContent = `Attack type: ${weaponScale[i].name}`;
         ulScale.appendChild(liName);
+
         liAmount.textContent = `Amount: ${weaponScale[i].scaling}`;
         ulScale.appendChild(liAmount);
     }
 }
 
-function clearInfoDialog(){
+function clearInfoDialog() {
     const diagDivChildren = document.querySelector('.details').children;
 
-    diagDivChildren[0].textContent = ''
-    
-    if (document.querySelector('.no_image') != null){
+    diagDivChildren[0].textContent = '';
+
+    if (document.querySelector('.no_image') != null) {
         const p = document.querySelector('.no_image');
         p.remove();
     }
@@ -122,30 +135,31 @@ function clearInfoDialog(){
 
     const ulAtk = diagDivChildren[9];
 
-    while(ulAtk.firstChild){
+    while (ulAtk.firstChild) {
         ulAtk.removeChild(ulAtk.firstChild);
     }
 
     const ulDef = diagDivChildren[11];
 
-    while(ulDef.firstChild){
+    while (ulDef.firstChild) {
         ulDef.removeChild(ulDef.firstChild);
     }
 
     const ulAttrib = diagDivChildren[13];
 
-    while(ulAttrib.firstChild){
+    while (ulAttrib.firstChild) {
         ulAttrib.removeChild(ulAttrib.firstChild);
     }
 
     const ulScale = diagDivChildren[15];
 
-    while(ulScale.firstChild){
+    while (ulScale.firstChild) {
         ulScale.removeChild(ulScale.firstChild);
     }
 }
 
-//Gera o card com informações dos weapons
+// Gera o card com informações dos weapons
+
 async function genCard(weapons) {
     const fetchTemplate = await fetch('../../components/cardTemplate.html')
     if (!fetchTemplate.ok){
@@ -158,30 +172,37 @@ async function genCard(weapons) {
 
     const cardTemplate = docTemplate.querySelector('.card');
 
-    for(let weapon of weapons.data){
+    for (let weapon of weapons.data) {
+
         const existingCard = Array.from(
             document.querySelectorAll('.card')
         ).some(card =>
             card.dataset.weaponId === String(weapon.id)
         );
 
-        if (existingCard) return;
+        if (existingCard) continue;
+
         const card = cardTemplate.cloneNode(true);
 
         card.id = counter;
+        card.dataset.weaponId = weapon.id;
         counter++;
-        
+
         card.querySelector('.name').textContent = weapon.name;
-        if (weapon.image != null){
+
+        if (weapon.image != null && weapon.image !== '') {
             card.querySelector('.picture').src = weapon.image;
-        }else{
+        } else {
             card.querySelector('.picture').remove();
+
             const p = document.createElement('p');
             p.textContent = 'No image avaliable :(';
+            p.classList.add('img');
+
             card.querySelector('.figure').appendChild(p);
         }
-        
-        card.querySelector('.see_more_btn').addEventListener('click',() =>{
+
+        card.querySelector('.see_more_btn').addEventListener('click', () => {
             openWeaponModal();
             placeInfoDialog(weapon);
         });
@@ -192,73 +213,144 @@ async function genCard(weapons) {
 
 async function getMoreWeapons(currentPage) {
     const weapons = await getWeapons(currentPage);
-    genCard(weapons);
+    await genCard(weapons);
 }
 
-function removeCards(){
+function removeCards() {
     const cards = document.querySelectorAll('.card');
 
     cards.forEach(element => {
         element.remove();
     });
+
+    counter = 0;
+}
+
+function removeCardById(idNumber) {
+    const cards = document.querySelectorAll('.card');
+
+    for (let i = 0; i < cards.length; i++) {
+        if (cards[i].id == idNumber) {
+            cards[i].remove();
+            return;
+        }
+    }
 }
 
 async function setSearchTextInput() {
     document.getElementById('search').addEventListener('input', async () => {
         const currentValue = document.getElementById('search').value.toLowerCase().trim();
 
+        currentPage = 0;
+
         if (currentValue === '') {
             removeCards();
-            const weapons = await getWeapons(0);
-            genCard(weapons);
+
+            if (document.querySelector('#A_Z').checked) {
+                const weapons = await getWeapons(0);
+                await genCard(weapons);
+            } else {
+                const lastPage = await getTotalPages() - 1;
+                const response = await getWeapons(lastPage);
+                const weapons = await weaponsZtoA(response);
+
+                await genCard(weapons);
+            }
             return;
         }
 
         const weapons = await getWeaponByName(currentValue);
 
-        // Remove previously generated cards
         removeCards();
 
-        // Generate only the cards matching the search
-        genCard(weapons);
+        await genCard(weapons);
     });
 }
 
-async function getTotalPages(){
+async function getTotalPages() {
     const cacheKey = 'eldenringapi_weapons_page_0';
 
     const cachedData = localStorage.getItem(cacheKey);
 
-    if (cachedData){
+    if (cachedData) {
         const parsedCache = JSON.parse(cachedData);
 
-        if(parsedCache != null && Date.now() < parsedCache.expiration){
-            const totalPages = Math.ceil( await parsedCache.data.total / 20);
+        if (parsedCache != null && Date.now() < parsedCache.expiration) {
+            const totalPages = Math.ceil(await parsedCache.data.total / 20);
             return totalPages;
-        }else if(parsedCache == null){
+        } else if (parsedCache == null) {
             localStorage.removeItem(cacheKey);
         }
     }
-    
-    const response = await getWeapon(0);
+
+    const response = await getWeapons(0);
 
     return Math.ceil(response.count / 20);
 }
 
+async function weaponsZtoA(weapons) {
+    const reverse = Object.values(weapons.data).reverse();
+
+    const weaponsReverse = { data: reverse };
+
+    return weaponsReverse;
+}
+
+function uncheckCheckboxAZ_ZA() {
+    const AZ = document.querySelector('#A_Z');
+    const ZA = document.querySelector('#Z_A');
+
+    AZ.checked = false;
+    ZA.checked = false;
+}
+
+function manageClick(id) {
+    uncheckCheckboxAZ_ZA();
+
+    document.querySelector(id).checked = true;
+}
+
+function weaponsHasImg() {
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(element => {
+        if (
+            element.querySelector('.img') != null &&
+            element.querySelector('.img').textContent === 'No image avaliable :('
+        ) {
+            removeCardById(element.id);
+        }
+    });
+}
+
 async function weaponsMain() {
-    const weapons = await getWeapons()
-    genCard(weapons);
+    const weapons = await getWeapons(0);
+    await genCard(weapons);
 
     document.querySelector('.load_more_btn').addEventListener('click', async () => {
         const totalPages = await getTotalPages();
-        currentPage+=1;
-        if(currentPage < totalPages){
-            getMoreWeapons(currentPage);
-        }else{
+
+        currentPage++;
+
+        if (document.querySelector('#A_Z').checked) {
+            await getMoreWeapons(currentPage);
+        } else {
+            const lastPage = totalPages - 1;
+            const response = await getWeapons(lastPage - currentPage);
+            const weapons = await weaponsZtoA(response);
+
+            await genCard(weapons);
+        }
+
+        if (document.querySelector('#has_img').checked) {
+            weaponsHasImg();
+        }
+
+        if (currentPage === totalPages - 1) {
             document.querySelector('.load_more_btn').remove();
 
             const p = document.createElement('p');
-            p.textContent = "You've reached the end!"
+            p.textContent = "You've reached the end!";
 
             document.querySelector('.load_btn_container').appendChild(p);
         }
@@ -267,6 +359,60 @@ async function weaponsMain() {
     document.querySelector('.close_dialog').addEventListener('click', () => {
         closeWeaponModal();
         clearInfoDialog();
+    });
+
+    // A-Z sorting
+    document.querySelector('#A_Z').addEventListener('change', async () => {
+        currentPage = 0;
+
+        removeCards();
+
+        const weapons = await getWeapons(currentPage);
+        await genCard(weapons);
+
+        manageClick('#A_Z');
+    });
+
+    // Z-A sorting
+    document.querySelector('#Z_A').addEventListener('change', async () => {
+        currentPage = 0;
+
+        removeCards();
+
+        const lastPage = await getTotalPages() - 1;
+        const response = await getWeapons(lastPage - currentPage);
+        const weapons = await weaponsZtoA(response);
+
+        await genCard(weapons);
+
+        manageClick('#Z_A');
+    });
+
+    // Filter weapons with images
+    document.querySelector('#has_img').addEventListener('change', async () => {
+
+        if (document.querySelector('#has_img').checked) {
+            weaponsHasImg();
+            return;
+        }
+
+        removeCards();
+
+        const totalPages = await getTotalPages();
+
+        for (let i = 0; i <= currentPage; i++) {
+
+            if (document.querySelector('#Z_A').checked) {
+                const lastPage = totalPages - 1;
+                const response = await getWeapons(lastPage - i);
+                const weapons = await weaponsZtoA(response);
+
+                await genCard(weapons);
+            } else {
+                const weapons = await getWeapons(i);
+                await genCard(weapons);
+            }
+        }
     });
 
     setSearchTextInput();
