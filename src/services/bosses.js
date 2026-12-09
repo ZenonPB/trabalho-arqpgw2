@@ -104,10 +104,11 @@ async function genCard(bosses) {
             card.dataset.bossId === String(boss.id)
         );
 
-        if (existingCard) return;
+        if (existingCard) continue;
         const card = cardTemplate.cloneNode(true);
 
         card.id = counter;
+        card.dataset.bossId = boss.id;
         counter++;
         
         card.querySelector('.name').textContent = boss.name;
@@ -117,6 +118,7 @@ async function genCard(bosses) {
             card.querySelector('.picture').remove();
             const p = document.createElement('p');
             p.textContent = 'No image avaliable :(';
+            p.classList.add('img');
             card.querySelector('.figure').appendChild(p);
         }
         
@@ -131,7 +133,7 @@ async function genCard(bosses) {
 
 async function getMoreBosses(currentPage) {
     const bosses = await getBosses(currentPage);
-    genCard(bosses);
+    await genCard(bosses);
 }
 
 function removeCards(){
@@ -140,6 +142,18 @@ function removeCards(){
     cards.forEach(element => {
         element.remove();
     });
+
+    counter = 0;
+}
+
+function removeCardById(idNumber){
+    const cards = document.querySelectorAll('.card');
+    for(let i = 0; i < cards.length; i++){
+        if(cards[i].id == idNumber){
+            cards[i].remove();
+            return;
+        }
+    }
 }
 
 async function setSearchTextInput() {
@@ -157,6 +171,8 @@ async function setSearchTextInput() {
 
         removeCards();
 
+        currentPage = 0;
+        
         genCard(bosses);
     });
 }
@@ -190,28 +206,52 @@ async function bossesZtoA(bosses) {
     return bossesReverse;
 }
 
-// async function bossesHasImg() {
-    
-// }
+function uncheckCheckboxAZ_ZA(){
+    const AZ = document.querySelector('#A_Z');
+    const ZA = document.querySelector('#Z_A');
+
+    AZ.checked = false;
+    ZA.checked = false;
+}
+
+function manageClick(id){
+    uncheckCheckboxAZ_ZA();
+
+    document.querySelector(id).checked = true;
+}
+
+function bossesHasImg(){
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(element => {
+        if(element.querySelector('.img') != null){
+            removeCardById(element.id);
+        }
+    });
+}
 
 async function bossesMain() {
     const bosses = await getBosses(0);
-    let A_Z = true;
-    genCard(bosses);
+    await genCard(bosses);
 
     document.querySelector('.load_more_btn').addEventListener('click', async () => {
         const totalPages = await getTotalPages()
-        currentPage+=1;
-        if(currentPage < totalPages){
-            if(A_Z){
-                getMoreBosses(currentPage);
-            }else{
-                const lastPage = await getTotalPages() - 1;
-                const response = await getBosses(lastPage - currentPage);
-                const bosses = await bossesZtoA(response);
-                genCard(bosses);
-            }
+        currentPage++;
+
+        if(document.querySelector('#A_Z').checked){
+            await getMoreBosses(currentPage);
         }else{
+            const lastPage = await getTotalPages() - 1;
+            const response = await getBosses(lastPage - currentPage);
+            const bosses = await bossesZtoA(response);
+            await genCard(bosses);
+        }
+
+        if(document.querySelector('#has_img').checked){
+            bossesHasImg();
+        }
+
+        if(currentPage == totalPages - 1){
             document.querySelector('.load_more_btn').remove();
 
             const p = document.createElement('p');
@@ -227,23 +267,36 @@ async function bossesMain() {
     });
 
     document.querySelector('#A_Z').addEventListener('change', async () => {
-        A_Z = true;
         currentPage = 0;
         removeCards();
         const bosses = await getBosses(currentPage);
-        genCard(bosses);
+        await genCard(bosses);
+        manageClick('#A_Z');
     });
 
     document.querySelector('#Z_A').addEventListener('change', async () => {
-        A_Z = false;
         currentPage = 0;
         removeCards();
         const lastPage = await getTotalPages() - 1;
         const response = await getBosses(lastPage - currentPage);
         const bosses = await bossesZtoA(response);
-        genCard(bosses);
+        await genCard(bosses);
+        manageClick('#Z_A');
     });
 
+    document.querySelector('#has_img').addEventListener('change', async () => {
+        if(document.querySelector('#has_img').checked){
+            bossesHasImg();
+            return
+        }
+        if(document.querySelector('#A_Z').checked){
+            removeCards();
+            for (let i = 0; i <= currentPage; i++){
+                let bosses = await getBosses(i);
+                await genCard(bosses);
+            }
+        }
+    })
     setSearchTextInput();
 }
 

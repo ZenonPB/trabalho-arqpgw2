@@ -1,3 +1,4 @@
+
 import { getApi } from "./api/api.js";
 import { getApiByName } from "./api/api.js";
 
@@ -17,7 +18,6 @@ async function getItems(page = '0', limit = null) {
 
 async function getItemByName(name) {
     const response = await getApiByName('items', encodeURI(name));
-
     return response;
 }
 
@@ -55,7 +55,7 @@ function placeInfoDialog(item) {
 function clearInfoDialog() {
     const diagDivChildren = document.querySelector('.details').children;
 
-    diagDivChildren[0].textContent = ''
+    diagDivChildren[0].textContent = '';
 
     if (document.querySelector('.no_image') != null) {
         const p = document.querySelector('.no_image');
@@ -70,10 +70,12 @@ function clearInfoDialog() {
 // Gera o card com informações dos items
 
 async function genCard(items) {
-    const fetchTemplate = await fetch('../../components/cardTemplate.html')
+    const fetchTemplate = await fetch('../../components/cardTemplate.html');
+
     if (!fetchTemplate.ok) {
         console.log('Couldn\'t load card template');
     }
+
     const html = await fetchTemplate.text();
 
     const parser = new DOMParser();
@@ -82,25 +84,30 @@ async function genCard(items) {
     const cardTemplate = docTemplate.querySelector('.card');
 
     for (let item of items.data) {
+
         const existingCard = Array.from(
             document.querySelectorAll('.card')
         ).some(card =>
             card.dataset.itemId === String(item.id)
         );
 
-        if (existingCard) return;
+        if (existingCard) continue;
+
         const card = cardTemplate.cloneNode(true);
 
         card.id = counter;
+        card.dataset.itemId = item.id;
         counter++;
 
         card.querySelector('.name').textContent = item.name;
+
         if (item.image != null) {
             card.querySelector('.picture').src = item.image;
         } else {
             card.querySelector('.picture').remove();
             const p = document.createElement('p');
             p.textContent = 'No image avaliable :(';
+            p.classList.add('img');
             card.querySelector('.figure').appendChild(p);
         }
 
@@ -115,7 +122,7 @@ async function genCard(items) {
 
 async function getMoreItems(currentPage) {
     const items = await getItems(currentPage);
-    genCard(items);
+    await genCard(items);
 }
 
 function removeCards() {
@@ -124,6 +131,18 @@ function removeCards() {
     cards.forEach(element => {
         element.remove();
     });
+
+    counter = 0;
+}
+
+function removeCardById(idNumber){
+    const cards = document.querySelectorAll('.card');
+    for(let i = 0; i < cards.length; i++){
+        if(cards[i].id == idNumber){
+            cards[i].remove();
+            return;
+        }
+    }
 }
 
 async function setSearchTextInput() {
@@ -132,8 +151,10 @@ async function setSearchTextInput() {
 
         if (currentValue === '') {
             removeCards();
+
             const items = await getItems(0);
-            genCard(items);
+            await genCard(items);
+
             return;
         }
 
@@ -141,45 +162,91 @@ async function setSearchTextInput() {
 
         removeCards();
 
-        genCard(items);
+        currentPage = 0;
+
+        await genCard(items);
     });
 }
 
-async function getTotalPages(){
+async function getTotalPages() {
     const cacheKey = 'eldenringapi_items_page_0';
 
     const cachedData = localStorage.getItem(cacheKey);
 
-    if (cachedData){
+    if (cachedData) {
         const parsedCache = JSON.parse(cachedData);
 
-        if(parsedCache != null && Date.now() < parsedCache.expiration){
-            const totalPages = Math.ceil( await parsedCache.data.total / 20);
+        if (parsedCache != null && Date.now() < parsedCache.expiration) {
+            const totalPages = Math.ceil(await parsedCache.data.total / 20);
             return totalPages;
-        }else if(parsedCache == null){
+        } else if (parsedCache == null) {
             localStorage.removeItem(cacheKey);
         }
     }
-    
+
     const response = await getItems(0);
 
     return Math.ceil(response.count / 20);
 }
 
+async function itemsZtoA(items) {
+    const reverse = Object.values(items.data).reverse();
+
+    const itemsReverse = {data: reverse};
+
+    return itemsReverse;
+}
+
+function uncheckCheckboxAZ_ZA(){
+    const AZ = document.querySelector('#A_Z');
+    const ZA = document.querySelector('#Z_A');
+
+    AZ.checked = false;
+    ZA.checked = false;
+}
+
+function manageClick(id){
+    uncheckCheckboxAZ_ZA();
+
+    document.querySelector(id).checked = true;
+}
+
+function itemsHasImg(){
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(element => {
+        if(element.querySelector('.img') != null){
+            removeCardById(element.id);
+        }
+    });
+}
+
 async function itemsMain() {
     const items = await getItems(0);
-    genCard(items);
+    await genCard(items);
 
     document.querySelector('.load_more_btn').addEventListener('click', async () => {
         const totalPages = await getTotalPages();
-        currentPage+=1;
-        if(currentPage < totalPages){
-            getMoreItems(currentPage);
+        currentPage++;
+
+        if(document.querySelector('#A_Z').checked){
+            await getMoreItems(currentPage);
         }else{
+            const lastPage = await getTotalPages() - 1;
+            const response = await getItems(lastPage - currentPage);
+            const bosses = await itemsZtoA(response);
+            await genCard(bosses);
+        }
+
+        if(document.querySelector('#has_img').checked){
+            itemsHasImg();
+        }
+
+        if (currentPage == totalPages - 1) {
             document.querySelector('.load_more_btn').remove();
 
             const p = document.createElement('p');
-            p.textContent = "You've reached the end!"
+            p.textContent = "You've reached the end!";
 
             document.querySelector('.load_btn_container').appendChild(p);
         }
@@ -189,6 +256,38 @@ async function itemsMain() {
         closeItemModal();
         clearInfoDialog();
     });
+
+    document.querySelector('#A_Z').addEventListener('change', async () => {
+        currentPage = 0;
+        removeCards();
+        const items = await getItems(currentPage);
+        await genCard(items);
+        manageClick('#A_Z');
+    });
+
+    document.querySelector('#Z_A').addEventListener('change', async () => {
+        currentPage = 0;
+        removeCards();
+        const lastPage = await getTotalPages() - 1;
+        const response = await getItems(lastPage - currentPage);
+        const items = await itemsZtoA(response);
+        await genCard(items);
+        manageClick('#Z_A');
+    });
+
+    document.querySelector('#has_img').addEventListener('change', async () => {
+        if(document.querySelector('#has_img').checked){
+            itemsHasImg();
+            return
+        }
+        if(document.querySelector('#A_Z').checked){
+            removeCards();
+            for (let i = 0; i <= currentPage; i++){
+                let bosses = await getItems(i);
+                await genCard(bosses);
+            }
+        }
+    })
 
     setSearchTextInput();
 }
