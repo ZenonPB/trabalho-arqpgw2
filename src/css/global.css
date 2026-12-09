@@ -251,7 +251,7 @@ h5,
 
 .footer-bottom {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: 1rem;
 }
@@ -674,15 +674,12 @@ h5,
 }
 
 .dropdown-filtros {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 10px);
-    right: 0;
-    width: 220px;
-    padding: 1.25rem;
-    background: linear-gradient(180deg, var(--er-surface), var(--er-bg-2));
-    border: 1px solid var(--er-line);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, .6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.75rem;
+    padding: .75rem 1rem .35rem;
+    border-top: 1px solid var(--er-line);
 }
 
 .dropdown-filtros[hidden] {
@@ -690,7 +687,7 @@ h5,
 }
 
 .dropdown-filtros .dropdown-titulo {
-    margin-bottom: 1rem;
+    margin: 0;
     color: var(--er-gold-bright);
     font-size: .8rem;
     letter-spacing: .2em;
@@ -699,8 +696,8 @@ h5,
 .dropdown-filtros label {
     display: flex;
     align-items: center;
-    gap: .7rem;
-    margin: .85rem 0;
+    gap: .6rem;
+    margin: 0;
     color: var(--er-text);
     font-size: 1.05rem;
     cursor: pointer;
@@ -729,6 +726,16 @@ h5,
 .load_more_btn {
     min-width: 210px;
     margin-top: .5rem;
+}
+
+/* mensagem de fim da lista que o JS coloca no lugar do botão */
+.load_btn_container p {
+    margin: .5rem 0 0;
+    color: var(--er-muted);
+    font-family: "Cinzel", serif;
+    font-size: .8rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
 }
 /* #endregion */
 
@@ -854,9 +861,20 @@ h5,
     width: calc(100% - 2rem);
     margin: auto 1rem 1rem;
 }
+
+/* aviso de erro ou lista vazia da home OCUPA A LINHA TODA!! */
+.cards-grid > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 2rem 1rem;
+    color: var(--er-muted);
+    font-style: italic;
+    text-align: center;
+    border: 1px dashed var(--er-line);
+}
 /* #endregion */
 
-/* #region Modal de detalhes (<dialog>) */
+/* #region Modal de detalhes */
 dialog.modal-er {
     width: min(650px, 90%);
     max-height: 85vh;
@@ -978,6 +996,10 @@ dialog.modal-er::backdrop {
 .details li::before {
     content: "✦ ";
     color: var(--er-gold);
+}
+
+.details ul:empty {
+    display: none;
 }
 
 .no_image {
