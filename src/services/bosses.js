@@ -185,7 +185,9 @@ async function getTotalPages(){
 async function bossesZtoA(bosses) {
     const reverse = Object.values(bosses.data).reverse();
 
-    return reverse;
+    const bossesReverse = {data: reverse};
+
+    return bossesReverse;
 }
 
 // async function bossesHasImg() {
@@ -194,13 +196,21 @@ async function bossesZtoA(bosses) {
 
 async function bossesMain() {
     const bosses = await getBosses(0);
+    let A_Z = true;
     genCard(bosses);
 
     document.querySelector('.load_more_btn').addEventListener('click', async () => {
         const totalPages = await getTotalPages()
         currentPage+=1;
         if(currentPage < totalPages){
-            getMoreBosses(currentPage);
+            if(A_Z){
+                getMoreBosses(currentPage);
+            }else{
+                const lastPage = await getTotalPages() - 1;
+                const response = await getBosses(lastPage - currentPage);
+                const bosses = await bossesZtoA(response);
+                genCard(bosses);
+            }
         }else{
             document.querySelector('.load_more_btn').remove();
 
@@ -217,11 +227,17 @@ async function bossesMain() {
     });
 
     document.querySelector('#A_Z').addEventListener('change', async () => {
-        const bosses = await getBosses(0);
+        A_Z = true;
+        currentPage = 0;
+        removeCards();
+        const bosses = await getBosses(currentPage);
         genCard(bosses);
     });
 
     document.querySelector('#Z_A').addEventListener('change', async () => {
+        A_Z = false;
+        currentPage = 0;
+        removeCards();
         const lastPage = await getTotalPages() - 1;
         const response = await getBosses(lastPage - currentPage);
         const bosses = await bossesZtoA(response);
