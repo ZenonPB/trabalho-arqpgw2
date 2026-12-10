@@ -383,7 +383,6 @@ async function weaponsMain() {
         manageClick('#last_to_first');
     });
 
-    // Filter weapons with images
     document.querySelector('#has_img').addEventListener('change', async () => {
 
         if (document.querySelector('#has_img').checked) {
