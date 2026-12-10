@@ -152,15 +152,23 @@ async function setSearchTextInput() {
         if (currentValue === '') {
             removeCards();
 
-            if (document.querySelector('#A_Z').checked) {
+            if (document.querySelector('#first_to_last').checked) {
                 const items = await getItems(0);
                 await genCard(items);
+
+                if(document.querySelector('#has_img').checked){
+                    itemsHasImg();
+                }
             } else {
                 const lastPage = await getTotalPages() - 1;
                 const response = await getItems(lastPage);
-                const items = await itemsZtoA(response);
+                const items = await itemsLastToFirst(response);
 
                 await genCard(items);
+
+                if(document.querySelector('#has_img').checked){
+                    itemsHasImg();
+                }
             }
 
             return;
@@ -173,6 +181,10 @@ async function setSearchTextInput() {
         currentPage = 0;
 
         await genCard(items);
+
+        if(document.querySelector('#has_img').checked){
+            itemsHasImg();
+        }
     });
 }
 
@@ -197,7 +209,7 @@ async function getTotalPages() {
     return Math.ceil(response.count / 20);
 }
 
-async function itemsZtoA(items) {
+async function itemsLastToFirst(items) {
     const reverse = Object.values(items.data).reverse();
 
     const itemsReverse = {data: reverse};
@@ -205,16 +217,13 @@ async function itemsZtoA(items) {
     return itemsReverse;
 }
 
-function uncheckCheckboxAZ_ZA(){
-    const AZ = document.querySelector('#A_Z');
-    const ZA = document.querySelector('#Z_A');
-
-    AZ.checked = false;
-    ZA.checked = false;
+function uncheckCheckboxFL_LF(){
+    document.querySelector('#first_to_last').checked = false;
+    document.querySelector('#last_to_first').checked = false;
 }
 
 function manageClick(id){
-    uncheckCheckboxAZ_ZA();
+    uncheckCheckboxFL_LF();
 
     document.querySelector(id).checked = true;
 }
@@ -237,12 +246,12 @@ async function itemsMain() {
         const totalPages = await getTotalPages();
         currentPage++;
 
-        if(document.querySelector('#A_Z').checked){
+        if(document.querySelector('#first_to_last').checked){
             await getMoreItems(currentPage);
         }else{
             const lastPage = await getTotalPages() - 1;
             const response = await getItems(lastPage - currentPage);
-            const bosses = await itemsZtoA(response);
+            const bosses = await itemsLastToFirst(response);
             await genCard(bosses);
         }
 
@@ -265,22 +274,30 @@ async function itemsMain() {
         clearInfoDialog();
     });
 
-    document.querySelector('#A_Z').addEventListener('change', async () => {
+    document.querySelector('#first_to_last').addEventListener('change', async () => {
         currentPage = 0;
         removeCards();
         const items = await getItems(currentPage);
         await genCard(items);
-        manageClick('#A_Z');
+        manageClick('#first_to_last');
+
+        if(document.querySelector('#has_img').checked){
+            itemsHasImg();
+        }
     });
 
-    document.querySelector('#Z_A').addEventListener('change', async () => {
+    document.querySelector('#last_to_first').addEventListener('change', async () => {
         currentPage = 0;
         removeCards();
         const lastPage = await getTotalPages() - 1;
         const response = await getItems(lastPage - currentPage);
-        const items = await itemsZtoA(response);
+        const items = await itemsLastToFirst(response);
         await genCard(items);
-        manageClick('#Z_A');
+        manageClick('#last_to_first');
+
+        if(document.querySelector('#has_img').checked){
+            itemsHasImg();
+        }
     });
 
     document.querySelector('#has_img').addEventListener('change', async () => {
@@ -288,7 +305,7 @@ async function itemsMain() {
             itemsHasImg();
             return
         }
-        if(document.querySelector('#A_Z').checked){
+        if(document.querySelector('#first_to_last').checked){
             removeCards();
             for (let i = 0; i <= currentPage; i++){
                 let bosses = await getItems(i);

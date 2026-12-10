@@ -246,13 +246,13 @@ async function setSearchTextInput() {
         if (currentValue === '') {
             removeCards();
 
-            if (document.querySelector('#A_Z').checked) {
+            if (document.querySelector('#first_to_last').checked) {
                 const weapons = await getWeapons(0);
                 await genCard(weapons);
             } else {
                 const lastPage = await getTotalPages() - 1;
                 const response = await getWeapons(lastPage);
-                const weapons = await weaponsZtoA(response);
+                const weapons = await weaponsLastToFirst(response);
 
                 await genCard(weapons);
             }
@@ -288,7 +288,7 @@ async function getTotalPages() {
     return Math.ceil(response.count / 20);
 }
 
-async function weaponsZtoA(weapons) {
+async function weaponsLastToFirst(weapons) {
     const reverse = Object.values(weapons.data).reverse();
 
     const weaponsReverse = { data: reverse };
@@ -296,16 +296,13 @@ async function weaponsZtoA(weapons) {
     return weaponsReverse;
 }
 
-function uncheckCheckboxAZ_ZA() {
-    const AZ = document.querySelector('#A_Z');
-    const ZA = document.querySelector('#Z_A');
-
-    AZ.checked = false;
-    ZA.checked = false;
+function uncheckCheckboxFL_LF() {
+    document.querySelector('#first_to_last').checked = false;
+    document.querySelector('#last_to_first').checked = false;
 }
 
 function manageClick(id) {
-    uncheckCheckboxAZ_ZA();
+    uncheckCheckboxFL_LF();
 
     document.querySelector(id).checked = true;
 }
@@ -332,12 +329,12 @@ async function weaponsMain() {
 
         currentPage++;
 
-        if (document.querySelector('#A_Z').checked) {
+        if (document.querySelector('#first_to_last').checked) {
             await getMoreWeapons(currentPage);
         } else {
             const lastPage = totalPages - 1;
             const response = await getWeapons(lastPage - currentPage);
-            const weapons = await weaponsZtoA(response);
+            const weapons = await weaponsLastToFirst(response);
 
             await genCard(weapons);
         }
@@ -362,7 +359,7 @@ async function weaponsMain() {
     });
 
     // A-Z sorting
-    document.querySelector('#A_Z').addEventListener('change', async () => {
+    document.querySelector('#first_to_last').addEventListener('change', async () => {
         currentPage = 0;
 
         removeCards();
@@ -370,22 +367,22 @@ async function weaponsMain() {
         const weapons = await getWeapons(currentPage);
         await genCard(weapons);
 
-        manageClick('#A_Z');
+        manageClick('#first_to_last');
     });
 
     // Z-A sorting
-    document.querySelector('#Z_A').addEventListener('change', async () => {
+    document.querySelector('#last_to_first').addEventListener('change', async () => {
         currentPage = 0;
 
         removeCards();
 
         const lastPage = await getTotalPages() - 1;
         const response = await getWeapons(lastPage - currentPage);
-        const weapons = await weaponsZtoA(response);
+        const weapons = await weaponsLastToFirst(response);
 
         await genCard(weapons);
 
-        manageClick('#Z_A');
+        manageClick('#last_to_first');
     });
 
     // Filter weapons with images
@@ -402,10 +399,10 @@ async function weaponsMain() {
 
         for (let i = 0; i <= currentPage; i++) {
 
-            if (document.querySelector('#Z_A').checked) {
+            if (document.querySelector('#last_to_first').checked) {
                 const lastPage = totalPages - 1;
                 const response = await getWeapons(lastPage - i);
-                const weapons = await weaponsZtoA(response);
+                const weapons = await weaponsLastToFirst(response);
 
                 await genCard(weapons);
             } else {
