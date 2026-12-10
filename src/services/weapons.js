@@ -358,7 +358,6 @@ async function weaponsMain() {
         clearInfoDialog();
     });
 
-    // A-Z sorting
     document.querySelector('#first_to_last').addEventListener('change', async () => {
         currentPage = 0;
 
@@ -370,7 +369,6 @@ async function weaponsMain() {
         manageClick('#first_to_last');
     });
 
-    // Z-A sorting
     document.querySelector('#last_to_first').addEventListener('change', async () => {
         currentPage = 0;
 
